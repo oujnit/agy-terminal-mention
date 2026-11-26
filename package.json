@@ -1,0 +1,138 @@
+{
+  "name": "agy-terminal-mention",
+  "displayName": "agy Terminal Mention",
+  "description": "将 Cursor 编辑器中选中的代码或段落实时同步给终端运行的 agy 自动识别，同时支持一键插入 @相对路径#L起-止 引用。",
+  "version": "0.2.0",
+  "publisher": "local",
+  "license": "MIT",
+  "keywords": [
+    "agy",
+    "antigravity",
+    "cursor",
+    "terminal",
+    "mention",
+    "selection"
+  ],
+  "scripts": {
+    "install:local": "node install.js"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "agy-terminal-mention.insertMention",
+        "title": "引用选区到 agy 终端",
+        "category": "agy"
+      },
+      {
+        "command": "agy-terminal-mention.insertMentionWithText",
+        "title": "引用选区及原文到 agy 终端",
+        "category": "agy"
+      },
+      {
+        "command": "agy-terminal-mention.openTerminal",
+        "title": "打开 agy 终端",
+        "category": "agy",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "agy-terminal-mention.toggleAutoSync",
+        "title": "切换 agy 选区自动同步",
+        "category": "agy"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "agy-terminal-mention.insertMention",
+          "when": "editorTextFocus",
+          "group": "navigation@1"
+        },
+        {
+          "command": "agy-terminal-mention.insertMentionWithText",
+          "when": "editorTextFocus && editorHasSelection",
+          "group": "navigation@2"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "agy-terminal-mention.insertMention",
+          "when": "resourceScheme == file",
+          "group": "navigation@1"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "agy-terminal-mention.openTerminal",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "agy-terminal-mention.insertMention",
+        "key": "ctrl+alt+a",
+        "mac": "cmd+alt+a",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "agy-terminal-mention.insertMentionWithText",
+        "key": "ctrl+alt+shift+a",
+        "mac": "cmd+alt+shift+a",
+        "when": "editorTextFocus && editorHasSelection"
+      }
+    ],
+    "configuration": {
+      "title": "agy Terminal Mention",
+      "properties": {
+        "agyTerminalMention.autoSyncSelection": {
+          "type": "boolean",
+          "default": true,
+          "description": "选中代码或段落时自动同步给 agy 钩子，无需往终端输入框填字，直接提问即可识别当前选区。"
+        },
+        "agyTerminalMention.maxSyncedChars": {
+          "type": "number",
+          "default": 20000,
+          "description": "自动同步给 agy 的最大选中字符数，超出部分会自动截断以保护上下文长度。"
+        },
+        "agyTerminalMention.command": {
+          "type": "string",
+          "default": "agy",
+          "description": "打开 agy 终端时执行的启动命令。"
+        },
+        "agyTerminalMention.terminalLocation": {
+          "type": "string",
+          "enum": [
+            "editor",
+            "panel"
+          ],
+          "enumDescriptions": [
+            "在编辑器右侧分屏打开 agy 终端。",
+            "在底部终端面板打开 agy 终端。"
+          ],
+          "default": "editor",
+          "description": "通过命令打开新 agy 终端时的显示位置。"
+        },
+        "agyTerminalMention.trailingSpace": {
+          "type": "boolean",
+          "default": true,
+          "description": "手动插入 @路径引用后是否在末尾自动追加一个空格。"
+        },
+        "agyTerminalMention.focusTerminal": {
+          "type": "boolean",
+          "default": true,
+          "description": "手动发送引用后是否自动将焦点切换到 agy 终端。"
+        }
+      }
+    }
+  }
+}
